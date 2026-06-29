@@ -1,0 +1,250 @@
+/* Medium header — single row, fits page width, stable on zoom */
+
+:root {
+  --header-height: 50px;
+}
+
+.top-header.top-header-compact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  height: var(--header-height);
+  min-height: var(--header-height);
+  max-height: var(--header-height);
+  padding: 0 16px;
+  gap: 12px;
+  flex-wrap: nowrap;
+  box-sizing: border-box;
+}
+
+.top-header-compact .header-title {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.top-header-compact .header-title h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-header-compact .header-title p {
+  font-size: 0.68rem;
+  margin: 0;
+  line-height: 1.15;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-header-compact .header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.top-header-compact .header-chrome-toggles {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.top-header-compact .chrome-toggle-btn {
+  padding: 5px 7px;
+  font-size: 0;
+  gap: 0;
+  border-radius: 6px;
+  min-width: 30px;
+  height: 30px;
+  justify-content: center;
+}
+
+.top-header-compact .chrome-toggle-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.top-header-compact .chrome-toggle-text {
+  display: none;
+}
+
+.top-header-compact .header-datetime-wrap {
+  display: flex;
+  align-items: center;
+  max-width: min(168px, 22vw);
+  min-width: 0;
+  flex-shrink: 1;
+  margin: 0;
+  padding: 0 4px;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.live-datetime-header {
+  display: block;
+  font-size: 0.68rem;
+  line-height: 1.1;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.top-header-compact .theme-toggle-wrap {
+  flex-shrink: 0;
+}
+
+.top-header-compact .theme-toggle-btn {
+  padding: 5px 7px;
+  font-size: 0;
+  gap: 0;
+  min-width: 30px;
+  height: 30px;
+  justify-content: center;
+  border-radius: 6px;
+}
+
+.top-header-compact .theme-toggle-btn > span:first-of-type {
+  display: none;
+}
+
+.top-header-compact .theme-toggle-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.top-header-compact .theme-toggle-btn > svg:last-child {
+  display: none;
+}
+
+.top-header-compact .notif-bell {
+  padding: 5px;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.top-header-compact .notif-bell svg {
+  width: 16px;
+  height: 16px;
+}
+
+.top-header-compact .notif-bell .bell-count {
+  top: 2px;
+  right: 2px;
+  font-size: 0.58rem;
+  min-width: 14px;
+  padding: 1px 4px;
+}
+
+.top-header-compact .user-chip {
+  padding: 3px 6px 3px 3px;
+  gap: 5px;
+  max-width: 118px;
+  min-width: 0;
+  flex-shrink: 0;
+  border-radius: 20px;
+}
+
+.top-header-compact .user-avatar {
+  width: 26px;
+  height: 26px;
+  font-size: 0.62rem;
+  flex-shrink: 0;
+}
+
+.top-header-compact .user-chip-info {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.user-chip-label-short {
+  display: none;
+}
+
+.top-header-compact .user-chip-label-full {
+  display: none;
+}
+
+.top-header-compact .user-chip-label-short {
+  display: inline;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.top-header-compact .user-chip-info strong {
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  max-width: 72px;
+}
+
+.top-header-compact .user-chip-info small {
+  display: none;
+}
+
+.top-header-compact .chip-chevron {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* Slightly more room on wide screens */
+@media (min-width: 1280px) {
+  .top-header-compact .header-title {
+    max-width: 360px;
+  }
+
+  .top-header-compact .header-datetime-wrap {
+    max-width: 200px;
+  }
+
+  .top-header-compact .user-chip {
+    max-width: 132px;
+  }
+
+  .top-header-compact .user-chip-info strong {
+    max-width: 88px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .top-header-compact .header-datetime-wrap {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-header.top-header-compact {
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .top-header-compact .header-title p {
+    display: none;
+  }
+
+  .top-header-compact .header-title h2 {
+    font-size: 0.88rem;
+  }
+}

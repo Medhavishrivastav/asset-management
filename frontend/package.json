@@ -1,0 +1,9 @@
+{
+  "name": "frontend",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix ../client",
+    "build": "npm run build --prefix ../client",
+    "install:deps": "npm install --prefix ../client"
+  }
+}

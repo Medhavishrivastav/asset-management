@@ -1,0 +1,348 @@
+/* Dark theme (default / night mode) */
+:root,
+[data-theme='dark'] {
+  --bg-primary: #070b14;
+  --bg-secondary: #0d1424;
+  --bg-card: #111b2e;
+  --bg-card-hover: #152238;
+  --bg-sidebar: #0a101c;
+  --border: rgba(148, 163, 184, 0.12);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --chart-grid: rgba(148, 163, 184, 0.1);
+  --input-bg: #0d1424;
+}
+
+/* Light / day mode — black text */
+[data-theme='light'] {
+  --bg-primary: #f1f5f9;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --bg-sidebar: #ffffff;
+  --border: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #1e293b;
+  --text-muted: #334155;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --chart-grid: #e2e8f0;
+  --input-bg: #f8fafc;
+}
+
+[data-theme='light'] body {
+  color: #000000;
+}
+
+[data-theme='light'] h1,
+[data-theme='light'] h2,
+[data-theme='light'] h3,
+[data-theme='light'] h4,
+[data-theme='light'] strong,
+[data-theme='light'] .header-title h2,
+[data-theme='light'] .user-dash-title,
+[data-theme='light'] .user-stat-card strong,
+[data-theme='light'] .user-table td,
+[data-theme='light'] .user-ws-info p,
+[data-theme='light'] .data-table td,
+[data-theme='light'] .stat-value,
+[data-theme='light'] .user-chip-info strong,
+[data-theme='light'] .profile-dropdown-head,
+[data-theme='light'] .dropdown-item,
+[data-theme='light'] .nav-item,
+[data-theme='light'] .panel-card h3,
+[data-theme='light'] .chart-card h3,
+[data-theme='light'] .ops-panel h3 {
+  color: #000000;
+}
+
+/* Night mode — light foreground on dark surfaces */
+[data-theme='dark'] .page-content-user,
+[data-theme='dark'] .page-content-ops,
+[data-theme='dark'] .user-dash {
+  color: var(--text-primary);
+}
+
+[data-theme='light'] .profile-dropdown-menu {
+  color: #000000;
+}
+
+[data-theme='dark'] .profile-dropdown-menu {
+  background: var(--bg-card);
+  color: #ffffff;
+}
+
+[data-theme='dark'] .profile-dropdown-menu .dropdown-item {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .profile-dropdown-menu .dropdown-item:hover {
+  background: var(--bg-card-hover);
+  color: #ffffff;
+}
+
+[data-theme='light'] .header-title p,
+[data-theme='light'] .user-dash-sub,
+[data-theme='light'] .stat-label,
+[data-theme='light'] .user-chip-info small,
+[data-theme='light'] .form-group label {
+  color: #1e293b;
+}
+
+[data-theme='light'] .stat-brief,
+[data-theme='light'] .panel-brief,
+[data-theme='light'] .card-brief,
+[data-theme='light'] .kpi-brief,
+[data-theme='light'] .panel-empty-hint,
+[data-theme='light'] .admin-panel-card span,
+[data-theme='light'] .admin-panel-hero p,
+[data-theme='light'] .admin-env-card > span:not(.badge),
+[data-theme='light'] .ops-kpi span,
+[data-theme='light'] .ops-page-head p,
+[data-theme='light'] .ops-updated,
+[data-theme='light'] .ops-panel h3,
+[data-theme='light'] .user-stat-card span,
+[data-theme='light'] .user-assigned-count,
+[data-theme='light'] .user-dataset-count,
+[data-theme='light'] .user-chart-label,
+[data-theme='light'] .user-action-brief,
+[data-theme='light'] .admin-session-bar-desc,
+[data-theme='light'] .ops-gauge-range,
+[data-theme='light'] .ops-stat-label {
+  color: #334155;
+}
+
+[data-theme='light'] .stat-label,
+[data-theme='light'] .user-stat-card span:first-of-type,
+[data-theme='light'] .admin-panel-section-title {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+[data-theme='light'] .sidebar {
+  border-right: 1px solid var(--border);
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme='light'] .nav-item {
+  color: #1e293b;
+}
+
+[data-theme='light'] .nav-item:hover {
+  background: #f1f5f9;
+  color: #000000;
+}
+
+[data-theme='light'] .nav-item.active {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.12), transparent);
+  color: #1d4ed8;
+  border-left-color: #2563eb;
+}
+
+[data-theme='light'] .top-header {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid var(--border);
+}
+
+[data-theme='light'] .user-chip,
+[data-theme='light'] .notif-bell,
+[data-theme='light'] .theme-toggle-btn {
+  background: #fff;
+  border: 1px solid var(--border);
+  color: #000000;
+}
+
+[data-theme='light'] .panel-card,
+[data-theme='light'] .stat-card,
+[data-theme='light'] .chart-card,
+[data-theme='light'] .ops-panel,
+[data-theme='light'] .user-panel,
+[data-theme='light'] .user-stat-card,
+[data-theme='light'] .user-action-card,
+[data-theme='light'] .ai-chat {
+  background: #fff;
+  color: #000000;
+  box-shadow: var(--shadow);
+}
+
+[data-theme='light'] .data-table th {
+  color: #475569;
+  background: #f8fafc;
+}
+
+[data-theme='light'] .data-table td {
+  color: #000000;
+}
+
+[data-theme='light'] .loading,
+[data-theme='light'] .empty-state {
+  color: #475569;
+}
+
+/* Login page styling — login-page.css (background image login page only) */
+
+[data-theme='light'] .ai-bubble-bot {
+  background: #f1f5f9;
+  color: #000000;
+}
+
+[data-theme='light'] .ai-chat-head strong {
+  color: #000000;
+}
+
+/* Theme toggle */
+.theme-toggle-wrap {
+  position: relative;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-toggle-btn .open {
+  transform: rotate(180deg);
+}
+
+.theme-toggle-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 240px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  z-index: 300;
+  padding: 8px;
+  animation: fadeIn 0.15s ease;
+}
+
+.theme-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.theme-option:hover {
+  background: var(--bg-card-hover);
+}
+
+.theme-option.active {
+  background: rgba(59, 130, 246, 0.12);
+  outline: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.theme-option strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.theme-option small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+[data-theme='light'] .recharts-default-tooltip {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12) !important;
+}
+
+.recharts-tooltip-wrapper {
+  z-index: 1000;
+  pointer-events: none;
+}
+
+[data-theme='light'] .recharts-tooltip-label {
+  color: #0f172a !important;
+  font-weight: 600 !important;
+}
+
+[data-theme='light'] .recharts-tooltip-item {
+  color: #334155 !important;
+}
+
+[data-theme='dark'] .recharts-default-tooltip {
+  background: rgba(13, 20, 36, 0.96) !important;
+  border: 1px solid #334155 !important;
+  border-radius: 8px !important;
+}
+
+[data-theme='dark'] .recharts-tooltip-label {
+  color: #f1f5f9 !important;
+  font-weight: 600 !important;
+}
+
+[data-theme='dark'] .recharts-tooltip-item {
+  color: #e2e8f0 !important;
+}
+
+/* Admin ops dashboard in light mode */
+[data-theme='light'] .ops-dashboard,
+[data-theme='light'] .ops-panel,
+[data-theme='light'] .ops-kpi,
+[data-theme='light'] .ops-toolbar {
+  color: #000000;
+}
+
+[data-theme='light'] .ops-kpi strong,
+[data-theme='light'] .ops-node-label,
+[data-theme='light'] .ops-live-stats strong,
+[data-theme='light'] .ops-bw-name,
+[data-theme='light'] .ops-bw-total {
+  color: #0f172a;
+}
+
+[data-theme='light'] .ops-panel h3,
+[data-theme='light'] .panel-card h3,
+[data-theme='light'] .user-panel h3 {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+[data-theme='light'] .ops-health-bar {
+  background: rgba(255, 255, 255, 0.95);
+  color: #000000;
+  border-top-color: #e2e8f0;
+}
+
+/* Admin / ops pages — night mode foreground */
+[data-theme='dark'] .page-content-ops .page-header-row h2,
+[data-theme='dark'] .page-content-ops .panel-card h3,
+[data-theme='dark'] .page-content-ops .data-table td,
+[data-theme='dark'] .page-content-ops .admin-hint,
+[data-theme='dark'] .page-content-ops .table-hint,
+[data-theme='dark'] .page-content-ops .ops-page-head h2,
+[data-theme='dark'] .page-content-ops .admin-panel-hero h2,
+[data-theme='dark'] .page-content-ops .admin-panel-card {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .page-content-ops .ops-page-head p,
+[data-theme='dark'] .page-content-ops .admin-panel-hero p,
+[data-theme='dark'] .page-content-ops .data-table th {
+  color: var(--text-secondary);
+}

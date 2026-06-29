@@ -1,0 +1,50 @@
+/* Styles for Admin Reports charts and subtle motion */
+.report-chart-card {
+  transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms;
+  will-change: transform;
+}
+.report-chart-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+.report-charts-appear {
+  animation: fadeUp 420ms ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.pie-center-label {
+  font-size: 1.25rem;
+  font-weight: 700;
+  fill: var(--text-primary, #0f172a);
+}
+.recharts-tooltip-content {
+  border-radius: 10px !important;
+  padding: 8px 12px !important;
+}
+/* Dark theme overrides: improve contrast for center label and echarts tooltip */
+html[data-theme="dark"] .pie-center-label {
+  fill: #e6eef8;
+}
+
+.echarts-tooltip, .echarts-tooltip * {
+  color: #e6eef8 !important;
+}
+
+/* Ensure echarts tooltip backdrop in night mode */
+html[data-theme="dark"] .echarts-tooltip {
+  background: rgba(8,12,20,0.92) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.6) !important;
+  border-radius: 10px !important;
+}
+/* subtle bar fill animation using gradient */
+.report-bar-gradient {
+  stop-color: #3b82f6;
+  stop-opacity: 1;
+}
+
+/* responsive tweaks */
+@media (max-width: 900px) {
+  .ops-kpi-row { grid-template-columns: repeat(2, 1fr); }
+}

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Management | EDS Data Centre (Demo)</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+
+    <style>
+:root{
+--corp-primary:#163a63;
+--corp-primary-2:#244f86;
+--corp-bg:#f3f6fa;
+--corp-card:#ffffff;
+--corp-border:#dbe4ef;
+--corp-text:#1f2937;
+--corp-muted:#6b7280;
+--corp-shadow:0 10px 28px rgba(15,23,42,.08);
+--corp-shadow-sm:0 4px 14px rgba(15,23,42,.05);
+}
+body{
+background:linear-gradient(180deg,#f4f7fb 0%,#edf2f7 100%);
+font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+color:var(--corp-text);
+}
+.dashboard-shell{max-width:1650px;margin:0 auto;}
+.app-topbar{
+background:linear-gradient(90deg,#102944,#1d4a7a);
+padding:1rem 2rem;
+color:white;
+margin-bottom:2rem;
+box-shadow:0 8px 25px rgba(0,0,0,.12);
+border-bottom:1px solid rgba(255,255,255,.08);
+position:sticky;
+top:0;
+z-index:1000;
+backdrop-filter:blur(10px);
+}
+.app-topbar-title{font-size:1.15rem;font-weight:700;letter-spacing:.4px;}
+.portal-hero,.card-custom,.modal-content,.tab-content-box{
+background:rgba(255,255,255,.95);
+border:1px solid var(--corp-border)!important;
+border-radius:18px;
+box-shadow:var(--corp-shadow-sm);
+}
+.portal-hero{padding:1.7rem;}
+.metric-card{
+background:var(--corp-card);
+border:1px solid var(--corp-border);
+border-radius:18px;
+padding:1.4rem;
+min-height:120px;
+transition:all .25s ease;
+box-shadow:var(--corp-shadow-sm);
+}
+.metric-card:hover{transform:translateY(-5px);box-shadow:var(--corp-shadow);}
+.metric-icon{
+width:52px;height:52px;border-radius:14px;
+display:inline-flex;align-items:center;justify-content:center;
+background:#e9f1fb;color:var(--corp-primary);font-size:1.35rem;
+}
+.metric-value{font-size:2rem;line-height:1;font-weight:700;}
+.btn{border-radius:12px;font-weight:600;}
+.btn-primary{background:var(--corp-primary);border-color:var(--corp-primary);}
+.btn-primary:hover{background:var(--corp-primary-2);border-color:var(--corp-primary-2);}
+.card-header{border-radius:18px 18px 0 0!important;background:#fff!important;}
+.table thead{background:#f7f9fc;}
+.table thead th{
+border-bottom:1px solid #e3eaf3!important;
+font-size:.82rem;letter-spacing:.5px;text-transform:uppercase;
+color:#64748b;font-weight:700;
+}
+.nav-tabs .nav-link{color:#64748b;border:none;font-weight:600;}
+.nav-tabs .nav-link.active{color:var(--corp-primary);background:#f7fbff;border-bottom:3px solid var(--corp-primary);}
+.tab-content-box{border-top:none!important;padding:2rem!important;}
+.form-control,.form-select{border-radius:12px;border:1px solid #d8e2ee;}
+.asset-status-indicator{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;}
+.status-Live,.status-Active{background:#16a34a;box-shadow:0 0 8px rgba(22,163,74,.55);}
+.status-Maintenance{background:#f59e0b;}
+.status-Offline{background:#dc2626;}
+.view-container{animation:fadeIn .35s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.demo-banner{
+background:#fff3cd;border:1px solid #ffc107;border-radius:12px;
+padding:.75rem 1rem;margin-bottom:1rem;font-size:.9rem;
+}
+    </style>
+</head>
+<body>
+
+    <header class="app-topbar d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-hdd-network fs-4"></i>
+            <span class="app-topbar-title">G&amp;G Support Portal</span>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <a href="/" class="btn btn-sm btn-light fw-bold">← Main App</a>
+            <span class="badge bg-light text-primary px-3 py-2 rounded-pill fw-bold">Admin Workspace</span>
+        </div>
+    </header>
+
+    <div class="container-fluid dashboard-shell px-4 px-md-5 mb-5 pb-4">
+        <div class="demo-banner">
+            <strong>Reference demo only</strong> — static data in the browser. Changes are not saved to the React app or database.
+            This page shows unified Systems, Hardware, and Software repository patterns (view / edit / delete / detail profile).
+        </div>
+
+        <div id="mainDashboardView" class="view-container">
+            <div class="portal-hero mb-4 shadow-sm">
+                <div class="d-flex flex-column flex-lg-row justify-content-between gap-3">
+                    <div>
+                        <h3 class="fw-bold text-dark mb-2">EDS Data Centre Asset Management</h3>
+                        <p class="text-muted mb-0">Unified control panel for compute systems, hardware, and software lifecycle.</p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 align-items-start">
+                        <button class="btn btn-primary fw-bold px-4 shadow-sm add-asset-btn" data-type="System"><i class="bi bi-pc-display me-1"></i> Add System</button>
+                        <button class="btn btn-outline-primary fw-bold px-4 shadow-sm add-asset-btn" data-type="Hardware"><i class="bi bi-router me-1"></i> Add Hardware</button>
+                        <button class="btn btn-outline-dark fw-bold px-4 shadow-sm add-asset-btn" data-type="Software"><i class="bi bi-disc me-1"></i> Add Software</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-sm-6 col-xl-3">
+                    <div class="metric-card border border-primary border-opacity-25 shadow-sm">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <div class="text-muted small fw-bold text-uppercase">Total Systems</div>
+                                <div class="metric-value fw-bold mt-2 text-primary" id="countSystems">3</div>
+                            </div>
+                            <span class="metric-icon"><i class="bi bi-server"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="metric-card shadow-sm">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <div class="text-muted small fw-bold text-uppercase">Total Hardware</div>
+                                <div class="metric-value fw-bold mt-2 text-dark" id="countHardware">3</div>
+                            </div>
+                            <span class="metric-icon bg-secondary bg-opacity-10 text-dark"><i class="bi bi-diagram-3"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="metric-card shadow-sm">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <div class="text-muted small fw-bold text-uppercase">Total Software</div>
+                                <div class="metric-value fw-bold mt-2 text-success" id="countSoftware">3</div>
+                            </div>
+                            <span class="metric-icon bg-success bg-opacity-10 text-success"><i class="bi bi-boxes"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="metric-card shadow-sm border-danger border-opacity-50">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <div class="text-muted small fw-bold text-uppercase">Expiring AMCs</div>
+                                <div class="metric-value fw-bold mt-2 text-danger">2</div>
+                            </div>
+                            <span class="metric-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-shield-exclamation"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-custom border shadow-sm">
+                <div class="card-header bg-white border-bottom py-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <h5 class="mb-0 text-dark fw-bold"><i class="bi bi-hdd-network text-primary me-2"></i> Infrastructure Repository</h5>
+                    <div class="btn-group" role="group" id="assetTypeFilter">
+                        <button type="button" class="btn btn-sm btn-primary fw-bold px-3 filter-btn" data-filter="System">Systems</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary fw-bold px-3 filter-btn" data-filter="Hardware">Hardware</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary fw-bold px-3 filter-btn" data-filter="Software">Software</button>
+                        <button type="button" class="btn btn-sm btn-outline-dark fw-bold px-3 filter-btn" data-filter="">All Assets</button>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0" id="assetTable" style="width:100%;">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="ps-4">Type</th>
+                                    <th>Name / Identifier</th>
+                                    <th>Primary Info</th>
+                                    <th>Details</th>
+                                    <th>Assignment</th>
+                                    <th>Status</th>
+                                    <th class="text-center pe-4">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="assetTableBody">
+                                <!-- rows injected by demo seed script below -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="detailProfileView" class="view-container d-none" style="max-width: 1200px; margin: 0 auto;">
+            <button type="button" id="btnBackToDashboard" class="btn btn-link text-decoration-none text-muted fw-bold p-0 mb-3"><i class="bi bi-arrow-left"></i> Back to Asset Repository</button>
+            <div class="d-flex justify-content-between align-items-center mb-4 mt-2 flex-wrap gap-2">
+                <div>
+                    <h2 id="profName" class="fw-bold mb-1 text-dark">Asset Name</h2>
+                    <span id="profStatus" class="badge bg-success px-3 py-2 rounded-pill">Status</span>
+                    <span id="profType" class="badge bg-secondary px-3 py-2 rounded-pill ms-2">Type</span>
+                </div>
+            </div>
+            <ul class="nav nav-tabs" id="assetTabs" role="tablist">
+                <li class="nav-item"><button class="nav-link active fw-bold" data-bs-toggle="tab" data-bs-target="#profSpecs" type="button"><i class="bi bi-card-list me-1"></i> Core Details</button></li>
+                <li class="nav-item"><button class="nav-link fw-bold" data-bs-toggle="tab" data-bs-target="#profNetwork" type="button"><i class="bi bi-ethernet me-1"></i> Connectivity</button></li>
+                <li class="nav-item"><button class="nav-link fw-bold" data-bs-toggle="tab" data-bs-target="#profDocs" type="button"><i class="bi bi-file-earmark-pdf me-1"></i> Documents</button></li>
+            </ul>
+            <div class="tab-content tab-content-box bg-white shadow-sm rounded-bottom mb-5">
+                <div class="tab-pane fade show active" id="profSpecs"><div class="row" id="profSpecsContainer"></div></div>
+                <div class="tab-pane fade" id="profNetwork">
+                    <div class="col-md-6 mb-4">
+                        <label class="text-muted small text-uppercase fw-bold mb-1">Primary IP Address</label>
+                        <div id="profIp" class="fs-5 font-monospace text-primary fw-bold">N/A</div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="profDocs">
+                    <p class="text-muted small mb-0">Sample AMC document row (demo).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="assetFormModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="modalTitle">Add New Asset</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="assetForm" onsubmit="return false;">
+                        <input type="hidden" id="formMode" value="add">
+                        <input type="hidden" id="assetRowIndex" value="">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold" for="f_type">Asset Type</label>
+                                <select class="form-select bg-light" id="f_type">
+                                    <option value="System">Compute System</option>
+                                    <option value="Hardware">Network/Hardware</option>
+                                    <option value="Software">Software License</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold" for="f_id">Asset ID</label>
+                                <input type="text" class="form-control" id="f_id" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold" for="f_status">Status</label>
+                                <select class="form-select" id="f_status">
+                                    <option value="Live">Live</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Maintenance">Maintenance</option>
+                                    <option value="Offline">Offline</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold" for="f_name">Asset Name / Title</label>
+                                <input type="text" class="form-control" id="f_name" required>
+                            </div>
+                            <div class="col-md-6 hw-sys-field">
+                                <label class="form-label fw-bold" for="f_ip">IP Address</label>
+                                <input type="text" class="form-control font-monospace" id="f_ip">
+                            </div>
+                            <div class="col-md-6 hw-sys-field">
+                                <label class="form-label fw-bold" for="f_make">Make &amp; Model</label>
+                                <input type="text" class="form-control" id="f_make">
+                            </div>
+                            <div class="col-md-4 sys-field">
+                                <label class="form-label fw-bold" for="f_os">Operating System</label>
+                                <input type="text" class="form-control" id="f_os">
+                            </div>
+                            <div class="col-md-4 sys-field">
+                                <label class="form-label fw-bold" for="f_cpu">CPU Details</label>
+                                <input type="text" class="form-control" id="f_cpu">
+                            </div>
+                            <div class="col-md-4 sys-field">
+                                <label class="form-label fw-bold" for="f_ram">RAM (GB)</label>
+                                <input type="text" class="form-control" id="f_ram">
+                            </div>
+                            <div class="col-md-12 sys-field">
+                                <label class="form-label fw-bold" for="f_user">Assigned User</label>
+                                <input type="text" class="form-control" id="f_user">
+                            </div>
+                            <div class="col-md-6 hw-field">
+                                <label class="form-label fw-bold" for="f_hw_type">Hardware Category</label>
+                                <input type="text" class="form-control" id="f_hw_type">
+                            </div>
+                            <div class="col-md-6 hw-field">
+                                <label class="form-label fw-bold" for="f_details">Technical Details</label>
+                                <input type="text" class="form-control" id="f_details">
+                            </div>
+                            <div class="col-md-6 sw-field">
+                                <label class="form-label fw-bold" for="f_vendor">Vendor Name</label>
+                                <input type="text" class="form-control" id="f_vendor">
+                            </div>
+                            <div class="col-md-6 sw-field">
+                                <label class="form-label fw-bold" for="f_category">Software Category</label>
+                                <input type="text" class="form-control" id="f_category">
+                            </div>
+                            <div class="col-md-6 sw-field">
+                                <label class="form-label fw-bold" for="f_licenses">License Type/Count</label>
+                                <input type="text" class="form-control" id="f_licenses">
+                            </div>
+                            <div class="col-md-6 sw-field">
+                                <label class="form-label fw-bold" for="f_support">Support Level</label>
+                                <input type="text" class="form-control" id="f_support">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary fw-bold" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary fw-bold" id="btnSaveAsset">Save Asset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center p-4">
+                    <i class="bi bi-exclamation-circle text-danger display-4"></i>
+                    <h5 class="mt-3 fw-bold">Delete Asset?</h5>
+                    <p class="text-muted small">This action cannot be undone (demo session only).</p>
+                    <div class="d-flex justify-content-center gap-2 mt-4">
+                        <button type="button" class="btn btn-light border fw-bold" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-danger fw-bold" id="btnConfirmDelete">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+    <script src="asset-management-demo.js"></script>
+</body>
+</html>

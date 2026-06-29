@@ -1,0 +1,239 @@
+/* Layout chrome: collapsible sidebar + expandable bottom panel (drawer animation) */
+
+:root {
+  --sidebar-width-expanded: 260px;
+  --sidebar-width-collapsed: 72px;
+  --sidebar-width: var(--sidebar-width-expanded);
+  --bottom-panel-bar-height: 40px;
+  --bottom-panel-drawer-max: 108px;
+  --drawer-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --drawer-duration: 0.32s;
+}
+
+.app-layout.sidebar-collapsed {
+  --sidebar-width: var(--sidebar-width-collapsed);
+}
+
+/* —— Collapsible sidebar —— */
+.collapsible-sidebar {
+  width: var(--sidebar-width);
+  transition: width var(--drawer-duration) var(--drawer-ease);
+  overflow: hidden;
+}
+
+.main-area {
+  margin-left: var(--sidebar-width);
+  transition: margin-left var(--drawer-duration) var(--drawer-ease);
+}
+
+.sidebar-toggle {
+  position: absolute;
+  top: 22px;
+  right: -12px;
+  z-index: 110;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: color 0.15s, border-color 0.15s, transform 0.2s;
+}
+
+.sidebar-toggle:hover {
+  color: var(--accent-cyan);
+  border-color: rgba(34, 211, 238, 0.45);
+}
+
+.app-layout.sidebar-collapsed .sidebar-toggle svg {
+  transform: rotate(180deg);
+}
+
+.nav-label {
+  transition: opacity 0.2s ease;
+}
+
+.sidebar-collapsed .sidebar-brand {
+  justify-content: center;
+  padding: 16px 8px;
+}
+
+.sidebar-collapsed .sidebar-brand .nav-label,
+.sidebar-collapsed .nav-label,
+.sidebar-collapsed .nav-chevron,
+.sidebar-collapsed .sidebar-user-info,
+.sidebar-collapsed .nav-sub,
+.sidebar-collapsed .sidebar-logout .nav-label {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.sidebar-collapsed .nav-item {
+  justify-content: center;
+  padding: 11px;
+  gap: 0;
+}
+
+.sidebar-collapsed .nav-item.active {
+  padding-left: 8px;
+}
+
+.sidebar-collapsed .nav-badge-count {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  margin: 0;
+  min-width: 14px;
+  font-size: 0.6rem;
+  padding: 1px 4px;
+}
+
+.sidebar-collapsed .nav-item {
+  position: relative;
+}
+
+.header-chrome-toggles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 8px;
+}
+
+.chrome-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.chrome-toggle-btn:hover {
+  color: var(--accent-cyan);
+  border-color: rgba(34, 211, 238, 0.4);
+}
+
+.chrome-toggle-text {
+  display: none;
+}
+
+/* —— Expandable bottom panel (drawer animation) —— */
+.app-layout.has-bottom-panel .page-content-ops,
+.app-layout.has-bottom-panel .page-content-user {
+  padding-bottom: calc(var(--bottom-panel-bar-height) + 12px);
+}
+
+.app-layout.has-bottom-panel.bottom-panel-expanded .page-content-ops,
+.app-layout.has-bottom-panel.bottom-panel-expanded .page-content-user {
+  padding-bottom: calc(var(--bottom-panel-bar-height) + var(--bottom-panel-drawer-max) + 16px);
+}
+
+.expandable-bottom-panel {
+  position: fixed;
+  bottom: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  z-index: 45;
+  background: rgba(10, 16, 28, 0.97);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  transition: left var(--drawer-duration) var(--drawer-ease);
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.2);
+}
+
+.bottom-panel-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--bottom-panel-bar-height);
+  padding: 0 16px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.bottom-panel-toggle:hover {
+  color: var(--text-primary);
+  background: rgba(59, 130, 246, 0.06);
+}
+
+.bottom-panel-toggle-label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.bottom-panel-toggle-hint {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.bottom-panel-toggle-action {
+  margin-left: auto;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-cyan);
+}
+
+.bottom-panel-chevron {
+  flex-shrink: 0;
+  color: var(--accent-cyan);
+  transition: transform var(--drawer-duration) var(--drawer-ease);
+}
+
+/* Drawer animation: slide content up/down */
+.bottom-panel-drawer {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height var(--drawer-duration) var(--drawer-ease),
+    opacity 0.22s ease;
+}
+
+.expandable-bottom-panel.is-expanded .bottom-panel-drawer {
+  max-height: var(--bottom-panel-drawer-max);
+  opacity: 1;
+}
+
+.expandable-bottom-panel.is-expanded .bottom-panel-chevron {
+  transform: rotate(0deg);
+}
+
+.expandable-bottom-panel.is-collapsed .bottom-panel-chevron {
+  transform: rotate(180deg);
+}
+
+.expandable-bottom-panel .health-bar-visual {
+  position: static;
+  max-height: none;
+  border: none;
+  border-radius: 0;
+  padding: 4px 12px 8px;
+}
+
+[data-theme='light'] .expandable-bottom-panel {
+  background: rgba(255, 255, 255, 0.98);
+}

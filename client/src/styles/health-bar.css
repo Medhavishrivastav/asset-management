@@ -1,0 +1,274 @@
+/* Compact health strip — fits one small visible row */
+.health-bar-visual {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  flex-wrap: nowrap;
+  min-height: 0;
+  max-height: 78px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.health-bar-inline {
+  position: static;
+  left: auto;
+  right: auto;
+  max-height: none;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(10, 16, 28, 0.92);
+}
+
+.health-bar-embedded {
+  position: static;
+  left: auto;
+  right: auto;
+  max-height: none;
+  overflow-x: auto;
+}
+
+.health-bar-metrics {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.health-mini-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 52px;
+  min-width: 52px;
+  padding: 4px 4px 5px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.85);
+  cursor: pointer;
+  transition: border-color 0.15s;
+  color: inherit;
+  font: inherit;
+}
+
+.health-mini-box:hover {
+  border-color: rgba(59, 130, 246, 0.45);
+}
+
+.health-mini-icon {
+  width: 11px;
+  height: 11px;
+  opacity: 0.95;
+}
+
+.health-mini-critical .health-mini-icon {
+  color: var(--accent-red);
+}
+.health-mini-warning .health-mini-icon {
+  color: var(--accent-orange);
+}
+.health-mini-live .health-mini-icon {
+  color: var(--accent-green);
+}
+.health-mini-dead .health-mini-icon {
+  color: var(--text-muted);
+}
+.health-mini-sla .health-mini-icon {
+  color: var(--accent-blue);
+}
+
+.health-mini-value {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.health-mini-label {
+  font-size: 0.52rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+
+.health-mini-bar-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(148, 163, 184, 0.15);
+  border-radius: 2px;
+  margin-top: 2px;
+  overflow: hidden;
+}
+
+.health-mini-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.health-bar-table-wrap {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  width: 168px;
+  max-height: 66px;
+  overflow: hidden;
+}
+
+.health-bar-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.6rem;
+  line-height: 1.2;
+}
+
+.health-bar-table th {
+  text-align: left;
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 1px 4px 2px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+}
+
+.health-bar-table td {
+  padding: 1px 4px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.06);
+  vertical-align: middle;
+}
+
+.health-bar-table tbody tr {
+  cursor: pointer;
+}
+
+.health-bar-table tbody tr:hover {
+  background: rgba(59, 130, 246, 0.06);
+}
+
+.health-bar-table-num {
+  font-weight: 700;
+  width: 22px;
+  text-align: right;
+  font-size: 0.62rem;
+}
+
+.health-bar-table-bar {
+  width: 52px;
+  height: 4px;
+  background: rgba(148, 163, 184, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.health-bar-table-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.health-bar-chart-box {
+  flex: 1 1 auto;
+  min-width: 200px;
+  max-width: 248px;
+  margin-left: auto;
+  padding: 4px 8px 5px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.65);
+  flex-shrink: 0;
+}
+
+.health-bar-chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2px;
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.health-bar-chart-head strong {
+  font-size: 0.62rem;
+  white-space: nowrap;
+}
+
+.health-status-ok {
+  color: var(--accent-green);
+}
+
+.health-status-warn {
+  color: var(--accent-orange);
+}
+
+.health-bar-charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  height: 34px;
+}
+
+.health-spark-wrap,
+.health-mini-bar-chart {
+  height: 34px;
+  min-width: 0;
+}
+
+.health-score-row {
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.health-score-track {
+  flex: 1;
+  height: 3px;
+  background: rgba(148, 163, 184, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+  min-width: 60px;
+}
+
+.health-score-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.health-score-caption {
+  font-size: 0.52rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .health-bar-visual {
+    flex-wrap: wrap;
+    max-height: none;
+    padding: 8px;
+  }
+
+  .health-bar-chart-box {
+    margin-left: 0;
+    max-width: 100%;
+    min-width: 100%;
+  }
+
+  .health-bar-table-wrap {
+    width: 100%;
+    max-height: none;
+  }
+}
+
+[data-theme='light'] .health-bar-inline,
+[data-theme='light'] .health-bar-visual {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+[data-theme='light'] .health-mini-box,
+[data-theme='light'] .health-bar-chart-box {
+  background: #f8fafc;
+}
