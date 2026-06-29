@@ -1,4 +1,4 @@
-# IT Asset Management Portal
+🚀 AI-Powered IT Asset & Support Management System
 
 Web application for **Asset Management — Hardware Assets** with React frontend, Node.js API gateway, and PHP REST API connected to MySQL.
 
